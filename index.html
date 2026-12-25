@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабиринты женской прозы: код времени — литературный квест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Перейти к заданиям</a>
+
+  <!-- Scroll-Reactive Dynamic Archival Background -->
+  <div class="dynamic-bg" aria-hidden="true">
+    <div class="bg-painting-layer" id="bg-painting-layer"></div>
+    <div class="bg-painting-vignette"></div>
+    <div class="bg-orb bg-orb-1" data-parallax="0.16"></div>
+    <div class="bg-orb bg-orb-2" data-parallax="-0.14"></div>
+  </div>
+
+  <!-- Top Navigation Shell (visible during quest & results) -->
+  <header id="quest-header" class="quest-header" hidden>
+    <div class="header-inner">
+      <div class="header-brand">
+        <button type="button" id="btn-back-home" class="brand-link" title="На обложку архива">
+          <svg class="brand-emblem" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 7h14v14H7V11h10v6h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-title">Лабиринты женской прозы</span>
+        </button>
+      </div>
+
+      <nav class="station-tabs" aria-label="Станции квеста" id="station-tabs"></nav>
+
+      <div class="header-meta">
+        <div class="timer-pill" id="timer-display" aria-live="off" title="Оставшееся время">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span id="timer-text">28:00</span>
+        </div>
+        <div class="score-pill" id="score-pill" title="Текущие баллы">
+          <span id="score-text">0 / 39</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="main-workspace">
+    <!-- Cover Screen -->
+    <section id="screen-cover" class="screen-cover" aria-labelledby="cover-heading">
+      <div class="cover-folio">
+        <div class="cover-left">
+          <div class="archive-stamp" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32">
+              <rect x="2" y="2" width="32" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 8h20v20H8V14h14v8h-8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Цифровой архив литературы</span>
+          </div>
+
+          <h1 id="cover-heading" class="cover-title">Лабиринты женской прозы: код времени</h1>
+
+          <p class="cover-legend">
+            Вы попали в цифровой архив современной женской литературы. Вам предстоит пройти 5 станций, восстановить утраченные фрагменты текстов, портреты авторов и смысловые коды произведений. За каждый правильный ответ начисляются баллы — в финале система автоматически переведёт их в школьную оценку.
+          </p>
+
+          <dl class="cover-specs">
+            <div class="spec-item">
+              <dt>Станций</dt>
+              <dd>5 заданий</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Время</dt>
+              <dd>28 минут</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Максимум</dt>
+              <dd>39 баллов</dd>
+            </div>
+          </dl>
+
+          <form id="start-form" class="start-form" novalidate>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="student-name">Имя и фамилия</label>
+                <input type="text" id="student-name" name="studentName" placeholder="Например, Анна Соколова" autocomplete="name" required>
+              </div>
+              <div class="field-group field-class">
+                <label for="student-class">Класс</label>
+                <input type="text" id="student-class" name="studentClass" placeholder="11А">
+              </div>
+            </div>
+            <p id="start-error" class="form-error" role="alert" hidden>Введите имя и фамилию, чтобы оформить протокол архива.</p>
+            <div class="cover-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-start">
+                Войти в архив
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-resume" hidden>
+                Продолжить прохождение
+              </button>
+            </div>
+          </form>
+
+          <div class="cover-teacher-bar">
+            <button type="button" class="btn-link-muted" id="btn-open-journal">
+              Итоговые результаты курса
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-right" aria-hidden="true">
+          <div class="portrait-mosaic">
+            <figure class="mosaic-card mosaic-1">
+              <img src="assets/portraits/tolstaya.jpg" alt="" loading="eager">
+              <figcaption>Фонд I</figcaption>
+            </figure>
+            <figure class="mosaic-card mosaic-2">
+              <img src="assets/portraits/abgaryan.jpg" alt="" loading="eager">
+              <figcaption>Фонд II</figcaption>
+            </figure>
+            <figure class="mosaic-card mosaic-3">
+              <img src="assets/portraits/petrushevskaya.jpg" alt="" loading="eager">
+              <figcaption>Фонд III</figcaption>
+            </figure>
+            <figure class="mosaic-card mosaic-4">
+              <img src="assets/portraits/shcherbakova.jpg" alt="" loading="eager">
+              <figcaption>Фонд IV</figcaption>
+            </figure>
+          </div>
+          <p class="mosaic-note">Четыре голоса современной прозы: портреты, тексты, детали и живая речь.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Station Screen -->
+    <section id="screen-station" class="screen-station" hidden aria-live="polite">
+      <div class="station-sheet">
+        <div class="station-header" id="station-header"></div>
+        <div class="station-body" id="station-body"></div>
+        <div class="station-footer" id="station-footer"></div>
+      </div>
+    </section>
+
+    <!-- Final Protocol / Results Screen -->
+    <section id="screen-results" class="screen-results" hidden aria-labelledby="results-heading">
+      <div class="results-sheet" id="results-content"></div>
+    </section>
+
+    <!-- Course Results Journal Screen (Password Protected) -->
+    <section id="screen-journal" class="screen-results" hidden aria-labelledby="journal-heading">
+      <div class="results-sheet" id="journal-content"></div>
+    </section>
+  </main>
+
+  <!-- Password Modal for Course Results -->
+  <div id="password-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Итоговые результаты курса</h3>
+      <p class="modal-desc">Введите пароль для доступа к сводной таблице результатов.</p>
+      <form id="password-form" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="journal-password">Пароль</label>
+          <input type="password" id="journal-password" autocomplete="off" placeholder="Введите пароль">
+        </div>
+        <p id="password-error" class="form-error" role="alert" hidden>Неверный пароль.</p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Войти</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancel-password">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
