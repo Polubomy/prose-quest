@@ -8,7 +8,7 @@ window.QUEST_DATA = {
   maxScore: 39,
   // Вставьте сюда URL веб-приложения Google Apps Script (из файла google-apps-script.gs)
   // Пример: 'https://script.google.com/macros/s/AKfycb.../exec'
-  googleScriptUrl: '',
+  googleScriptUrl: 'https://script.google.com/macros/s/AKfycbxBVFkxfD9Vyx5eSbgeyQPHZHZH49gSVDemwApExEe-BPMtEWEw2JZlWQPsD0K_O3-x/exec',
 
   gradingScale: [
     {
